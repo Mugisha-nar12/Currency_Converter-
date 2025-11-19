@@ -10,8 +10,15 @@ function CurrencyConverter({ rates, symbols, onAddFavorite }) {
   const [fromCurrency, setFromCurrency] = useState("USD");
   const [toCurrency, setToCurrency] = useState("EUR");
   const [convertedAmount, setConvertedAmount] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   const API_BASE_CURRENCY = "USD";
+
+  useEffect(() => {
+    if (rates && symbols) {
+      setIsLoading(false);
+    }
+  }, [rates, symbols]);
 
   useEffect(() => {
     if (symbols && Object.keys(symbols).length > 0) {
@@ -64,6 +71,14 @@ function CurrencyConverter({ rates, symbols, onAddFavorite }) {
   };
 
   const sortedSymbols = symbols ? Object.keys(symbols).sort() : [];
+
+  if (isLoading) {
+    return (
+      <div className="bg-white p-6 rounded-xl shadow-lg max-w-md mx-auto my-8 border border-gray-200 text-center text-gray-500">
+        <p>Loading currency converter...</p>
+      </div>
+    );
+  }
 
   if (!symbols || sortedSymbols.length === 0) {
     return (
@@ -195,7 +210,7 @@ function CurrencyConverter({ rates, symbols, onAddFavorite }) {
             {symbols[toCurrency]?.symbol_native || toCurrency}
           </span>
         </p>
-        {rates[fromCurrency] && rates[toCurrency] && (
+        {rates && rates[fromCurrency] && rates[toCurrency] && (
           <p className="text-sm text-gray-500 mt-1">
             1 {fromCurrency} ={" "}
             {(rates[toCurrency] / rates[fromCurrency]).toFixed(4)} {toCurrency}

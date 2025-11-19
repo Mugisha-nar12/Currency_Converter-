@@ -37,7 +37,7 @@ function FavoritePairs({ newFavorite }) {
     if (newFavorite) {
       setFavoritePairs((prevPairs) => [
         ...prevPairs,
-        { ...newFavorite, id: Date.now() },
+        { ...newFavorite, id: Date.now(), rate: 0 },
       ]);
     }
   }, [newFavorite]);
@@ -179,7 +179,9 @@ function FavoritePairs({ newFavorite }) {
                 <div className="flex items-center space-x-3">
                   <span className="px-3 py-1 bg-pink-100 dark:bg-pink-800 text-pink-700 dark:text-pink-200 text-sm font-semibold rounded-md">
                     {toCurrencyObj?.symbol}
-                    {pair.rate.toFixed(4)}
+                    {typeof pair.rate === "number"
+                      ? pair.rate.toFixed(4)
+                      : "..."}
                   </span>
                   <button
                     onClick={() => handleRemovePair(pair.id)}
